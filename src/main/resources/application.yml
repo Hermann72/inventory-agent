@@ -11,11 +11,24 @@ spring:
       chat:
         model: qwen3:4b-instruct
         temperature: 0.2
+        num-ctx: 8192
     chat:
       memory:
         repository:
           jdbc:
             initialize-schema: never
+    mcp:
+      client:
+        stdio:
+          connections:
+            filesystem:
+              command: cmd.exe
+              args:
+                - /c
+                - npx
+                - -y
+                - "@modelcontextprotocol/server-filesystem"
+                - mcp-sandbox
 
 agent:
   company-name: Inventra
@@ -24,3 +37,5 @@ agent:
 logging:
   level:
     org.springframework.ai.chat.client.advisor.StructuredOutputValidationAdvisor: DEBUG
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol.client: DEBUG

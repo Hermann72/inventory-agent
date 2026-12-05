@@ -1,0 +1,10 @@
+DELIVERY NOTE 0457
+Supplier: Acme Supplies
+Date: 2026-11-26
+
+Items received:
+- HDMI-1M   HDMI cable 1 m          30 units
+- KB-101    Mechanical keyboard     10 units
+- TONER-85  Toner cartridge 85A      6 units
+
+Received by: Warehouse main gate
