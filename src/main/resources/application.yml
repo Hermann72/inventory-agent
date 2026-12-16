@@ -27,8 +27,13 @@ spring:
                 - /c
                 - npx
                 - -y
-                - "@modelcontextprotocol/server-filesystem"
+                - "@modelcontextprotocol/server-filesystem@2.4.2"
                 - mcp-sandbox
+      server:
+        name: inventory-agent
+        version: 0.0.1
+        protocol: STREAMABLE
+        tool-callback-converter: false
 
 agent:
   company-name: Inventra
@@ -37,5 +42,3 @@ agent:
 logging:
   level:
     org.springframework.ai.chat.client.advisor.StructuredOutputValidationAdvisor: DEBUG
-    org.springframework.ai.mcp: DEBUG
-    io.modelcontextprotocol.client: DEBUG

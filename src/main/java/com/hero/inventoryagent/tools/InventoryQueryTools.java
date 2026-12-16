@@ -1,14 +1,14 @@
 package com.hero.inventoryagent.tools;
 
 import com.hero.inventoryagent.product.Product;
+import com.hero.inventoryagent.product.ProductList;
 import com.hero.inventoryagent.product.ProductService;
+import com.hero.inventoryagent.product.StockResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 public class InventoryQueryTools {
@@ -19,22 +19,6 @@ public class InventoryQueryTools {
 
     public InventoryQueryTools(ProductService productService) {
         this.productService = productService;
-    }
-
-    public record StockResult(boolean found, String sku, String name,
-                              Integer stock, Integer minStock, String message) {}
-
-    public record ProductSummary(String sku, String name, int stock, int minStock) {
-        static ProductSummary from(Product p) {
-            return new ProductSummary(p.sku(), p.name(), p.stock(), p.minStock());
-        }
-    }
-
-    public record ProductList(int total, List<ProductSummary> products) {
-        static ProductList of(List<Product> products) {
-            List<ProductSummary> items = products.stream().map(ProductSummary::from).toList();
-            return new ProductList(items.size(), items);
-        }
     }
 
     @Tool(description = """
